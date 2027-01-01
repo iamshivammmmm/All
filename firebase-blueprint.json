@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile and Preferences",
+      "description": "Learner account profile, language, tutor, accent, speech speed, and theme preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching path owner." },
+        "displayName": { "type": "string", "description": "Learner display name." },
+        "email": { "type": "string", "description": "Optional user email from Google Sign-In." },
+        "preferredTutorId": { "type": "string", "enum": ["sarah", "alexia", "maya", "emma", "loveguru"] },
+        "selectedAccent": { "type": "string", "enum": ["INDIAN", "BRITISH", "AMERICAN", "AUSTRALIAN", "NEUTRAL"] },
+        "speechSpeed": { "type": "string", "enum": ["SLOW", "NORMAL", "FAST"] },
+        "hindiSupportLevel": { "type": "string", "enum": ["HIGH", "BALANCED", "ENGLISH_ONLY"] },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "englishLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily target minutes (5 to 240)." },
+        "streakDays": { "type": "integer", "description": "Consecutive learning days." },
+        "totalMinutesPracticed": { "type": "integer", "description": "Cumulative practice minutes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "preferredTutorId", "selectedAccent", "speechSpeed", "hindiSupportLevel", "themeMode", "englishLevel", "dailyGoalMinutes", "streakDays", "totalMinutesPracticed", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "Lesson Progress",
+      "description": "Completion state and score for an academy lesson.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "academy": { "type": "string", "enum": ["ENGLISH", "COMMUNICATION", "PERSONAL_DEV", "BUSINESS", "RELATIONSHIPS"] },
+        "level": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "score": { "type": "integer" },
+        "attempts": { "type": "integer" },
+        "lastFeedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lessonId", "academy", "level", "title", "completed", "score", "attempts", "createdAt", "updatedAt"]
+    },
+    "PracticeEntry": {
+      "title": "Practice History Entry",
+      "description": "Individual speaking, pronunciation, grammar, vocabulary, reading, writing, listening, or accent practice record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["SPEAKING", "PRONUNCIATION", "GRAMMAR", "VOCABULARY", "READING", "WRITING", "LISTENING", "COMMUNICATION", "PRESENTATION", "ACCENT"] },
+        "title": { "type": "string" },
+        "accentUsed": { "type": "string" },
+        "tutorId": { "type": "string" },
+        "summary": { "type": "string" },
+        "score": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "summary", "score", "durationSeconds", "createdAt"]
+    },
+    "ConversationSummary": {
+      "title": "AI Conversation Summary",
+      "description": "Summary of a live AI tutor session without storing raw microphone audio.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tutorId": { "type": "string", "enum": ["sarah", "alexia", "maya", "emma", "loveguru"] },
+        "scenario": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "correctionsCount": { "type": "integer" },
+        "summary": { "type": "string" },
+        "languageMode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tutorId", "scenario", "messageCount", "correctionsCount", "summary", "languageMode", "createdAt", "updatedAt"]
+    },
+    "SkillAssessment": {
+      "title": "Skill Assessment Result",
+      "description": "Measured skill scores across 10 core competencies from actual completed exercises.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "overallLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "grammarScore": { "type": "integer" },
+        "vocabularyScore": { "type": "integer" },
+        "readingScore": { "type": "integer" },
+        "writingScore": { "type": "integer" },
+        "listeningScore": { "type": "integer" },
+        "pronunciationScore": { "type": "integer" },
+        "speakingScore": { "type": "integer" },
+        "conversationScore": { "type": "integer" },
+        "communicationScore": { "type": "integer" },
+        "presentationScore": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "overallLevel", "grammarScore", "vocabularyScore", "readingScore", "writingScore", "listeningScore", "pronunciationScore", "speakingScore", "conversationScore", "communicationScore", "presentationScore", "notes", "createdAt"]
+    },
+    "DailyTask": {
+      "title": "Daily Planner Task",
+      "description": "User's scheduled learning task for a specific day.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "academy": { "type": "string", "enum": ["ENGLISH", "COMMUNICATION", "PERSONAL_DEV", "BUSINESS", "RELATIONSHIPS", "VOICE_STUDIO"] },
+        "targetMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "scheduledDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "academy", "targetMinutes", "completed", "scheduledDate", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and learning preferences."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-user academy lesson completion and score records."
+    },
+    "/users/{userId}/practiceHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/PracticeEntry" },
+      "description": "Per-user practice session logs."
+    },
+    "/users/{userId}/conversations/{sessionId}": {
+      "schema": { "$ref": "#/entities/ConversationSummary" },
+      "description": "Per-user AI tutor conversation summaries."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/SkillAssessment" },
+      "description": "Per-user initial and follow-up skill assessments."
+    },
+    "/users/{userId}/dailyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "Per-user daily learning planner items."
+    }
+  }
+}

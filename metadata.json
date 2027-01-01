@@ -1,0 +1,6 @@
+{
+  "name": "Persona AI",
+  "description": "Personal AI learning academy for English speaking, voice and accent comparison, communication, personal development, and business skills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
